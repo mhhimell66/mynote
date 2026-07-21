@@ -829,7 +829,7 @@
             if (!selection.rangeCount || selection.isCollapsed) return;
 
             const span = document.createElement('span');
-            span.style.fontFamily = `"${fontName}", 'Hind Siliguri', sans-serif`;
+            span.style.cssText = `font-family: "${fontName}", 'Hind Siliguri', sans-serif !important;`;
 
             const range = selection.getRangeAt(0);
             span.appendChild(range.extractContents());
