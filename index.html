@@ -3,13 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pro Word & Note Workspace with Align Options & Folders</title>
+    <title>Pro Word & Note Workspace</title>
     
-    <!-- Google Fonts: English & Bengali -->
-    <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;600&family=Hind+Siliguri:wght@400;600&family=Montserrat:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Serif+Bengali:wght@400;600&family=Oswald:wght@400;600&family=Pacifico&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;600&family=Roboto:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    
-    <!-- SolaimanLipi Font CDN -->
-    <link href="https://cdn.jsdelivr.net/gh/lipighor/solaiman-lipi/solaiman-lipi.css" rel="stylesheet">
+    <!-- Google Font: Hind Siliguri -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Google Identity Services & GAPI Client Scripts -->
     <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -37,13 +34,13 @@
         .theme-sepia { background-color: #fbf0d9 !important; color: #5f4b32 !important; }
         .theme-mint { background-color: #f0fdf4 !important; color: #166534 !important; }
         .theme-lavender { background-color: #faf5ff !important; color: #581c87 !important; }
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    /* এখানে ফন্ট ফ্যামিলির সাথে স্ট্যান্ডার্ড সিস্টেম ফন্টগুলো যুক্ত করে দেওয়া হলো, যাতে সিডিএন কাজ না করলেও ফন্ট পায় */
-    font-family: 'SolaimanLipi', 'Hind Siliguri', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
-}
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Hind Siliguri', sans-serif !important;
+        }
 
         body {
             background-color: #cbd5e1;
@@ -89,7 +86,6 @@
 
         .brand h2 { font-size: 18px; font-weight: 700; }
 
-        /* Mobile Sidebar Close Button */
         .mobile-close-sidebar {
             display: none;
             background: none;
@@ -113,7 +109,6 @@
             outline: none;
         }
 
-        /* Folder Section Styles */
         .folders-container {
             display: flex;
             flex-direction: column;
@@ -147,7 +142,6 @@
         }
         .folder-item:hover .delete-folder-btn { display: block; }
 
-        /* Google Sync Card */
         .sync-card {
             background: var(--bg-main);
             border: 1px solid var(--border);
@@ -216,7 +210,6 @@
             overflow: hidden;
         }
 
-        /* Mobile Menu Toggle Button */
         .mobile-menu-toggle {
             display: none;
             background: var(--accent);
@@ -304,7 +297,6 @@
             margin: 0 2px;
         }
 
-        /* Editor Wrapper */
         .editor-wrapper {
             flex: 1;
             display: flex;
@@ -321,7 +313,7 @@
             border: 1px solid var(--border);
             outline: none;
             overflow-y: auto;
-            font-size: 15px;
+            font-size: 16px;
             line-height: 1.6;
             transition: background 0.3s, color 0.3s;
             background: white;
@@ -411,7 +403,6 @@
         .lock-btn { color: var(--warning); border-color: #fef3c7; }
         .lock-btn:hover { background: #fffbeb; }
 
-        /* Print Container Elements */
         .pdf-print-header, .pdf-print-footer { display: none; }
 
         /* ================= MOBILE RESPONSIVE STYLES ================= */
@@ -476,7 +467,7 @@
         @media print {
             @page {
                 size: A4;
-                margin: 15mm 15mm 15mm 15mm;
+                margin: 15mm;
             }
 
             body {
@@ -485,7 +476,6 @@
                 padding: 0 !important;
                 height: auto !important;
                 display: block !important;
-                font-family: 'SolaimanLipi', 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif !important;
             }
 
             .sidebar, .toolbar, .editor-header, .status-bar, .context-menu, .lock-overlay, .mobile-menu-toggle {
@@ -632,27 +622,6 @@
                     <option value="H3">H3</option>
                 </select>
 
-                <!-- Font Family Selection -->
-                <select onchange="changeFontFamily(this.value)" title="Font Style">
-                    <optgroup label="Bengali Fonts">
-                        <option value="SolaimanLipi" selected>SolaimanLipi</option>
-                        <option value="Hind Siliguri">Hind Siliguri</option>
-                        <option value="Anek Bangla">Anek Bangla</option>
-                        <option value="Noto Sans Bengali">Noto Sans</option>
-                        <option value="Noto Serif Bengali">Noto Serif</option>
-                    </optgroup>
-                    <optgroup label="English Fonts">
-                        <option value="Plus Jakarta Sans">Plus Jakarta</option>
-                        <option value="Roboto">Roboto</option>
-                        <option value="Montserrat">Montserrat</option>
-                        <option value="Playfair Display">Playfair</option>
-                        <option value="Pacifico">Pacifico</option>
-                        <option value="Oswald">Oswald</option>
-                        <option value="Times New Roman">Times New Roman</option>
-                        <option value="Courier New">Monospace</option>
-                    </optgroup>
-                </select>
-
                 <select onchange="changeFontSize(this.value)" title="Font Size">
                     <option value="" disabled selected>Size</option>
                     <option value="12px">12px</option>
@@ -767,7 +736,6 @@
     </div>
 
     <script>
-        /* ================= GOOGLE API CONFIGURATION ================= */
         const CLIENT_ID = '481673684535-49aoke5om5bddo969vc79jhs7lqtg5bf.apps.googleusercontent.com'; 
         const SCOPES = 'https://www.googleapis.com/auth/drive.appdata';
 
@@ -914,20 +882,6 @@
 
         function formatDoc(cmd, value = null) {
             document.execCommand(cmd, false, value);
-            updateCurrentNote();
-        }
-
-        function changeFontFamily(fontName) {
-            const selection = window.getSelection();
-            if (!selection.rangeCount || selection.isCollapsed) return;
-
-            const span = document.createElement('span');
-            span.style.cssText = `font-family: "${fontName}", 'Hind Siliguri', sans-serif !important;`;
-
-            const range = selection.getRangeAt(0);
-            span.appendChild(range.extractContents());
-            range.insertNode(span);
-            
             updateCurrentNote();
         }
 
