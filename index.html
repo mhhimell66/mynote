@@ -976,7 +976,8 @@
                     }
                     tableHtml += '</tr>';
                 }
-                tableHtml += '</tbody></table><p></p>';
+                // টেবিলের পরে একটি খালি প্যারাগ্রাফ যোগ করা হলো যাতে সহজে নিচে লেখা যায়
+                tableHtml += '</tbody></table><p><br></p>';
                 document.execCommand('insertHTML', false, tableHtml);
                 updateCurrentNote();
             }
