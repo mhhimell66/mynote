@@ -48,17 +48,17 @@
         body {
             background-color: #cbd5e1;
             color: var(--text-primary);
-            height: 100vh;
+            min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 15px;
+            padding: 10px;
         }
 
         .app-window {
             width: 100%;
             max-width: 1300px;
-            height: 92vh;
+            height: 95vh;
             background: var(--bg-main);
             border-radius: var(--radius-lg);
             border: 1px solid var(--border);
@@ -66,6 +66,7 @@
             display: grid;
             grid-template-columns: 300px 1fr;
             overflow: hidden;
+            position: relative;
         }
 
         /* Sidebar */
@@ -76,6 +77,8 @@
             flex-direction: column;
             padding: 16px;
             gap: 12px;
+            overflow-y: auto;
+            z-index: 5;
         }
 
         .brand {
@@ -85,6 +88,15 @@
         }
 
         .brand h2 { font-size: 18px; font-weight: 700; }
+
+        /* Mobile Sidebar Close Button */
+        .mobile-close-sidebar {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+        }
 
         .sidebar-actions {
             display: flex;
@@ -106,7 +118,7 @@
             display: flex;
             flex-direction: column;
             gap: 4px;
-            max-height: 140px;
+            max-height: 130px;
             overflow-y: auto;
             border-bottom: 1px solid var(--border);
             padding-bottom: 8px;
@@ -178,6 +190,7 @@
             display: flex;
             flex-direction: column;
             gap: 6px;
+            max-height: 250px;
         }
 
         .note-item {
@@ -196,38 +209,61 @@
         .main-editor {
             display: flex;
             flex-direction: column;
-            padding: 18px;
-            gap: 10px;
+            padding: 14px;
+            gap: 8px;
             position: relative;
             background: #f1f5f9;
+            overflow: hidden;
+        }
+
+        /* Mobile Menu Toggle Button */
+        .mobile-menu-toggle {
+            display: none;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            padding: 6px 10px;
+            font-size: 14px;
+            cursor: pointer;
+            align-items: center;
+            gap: 4px;
         }
 
         .editor-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 12px;
+            gap: 8px;
             background: white;
             padding: 8px 12px;
             border-radius: var(--radius-md);
             border: 1px solid var(--border);
+            flex-wrap: wrap;
         }
 
         .editor-header input {
-            font-size: 20px;
+            font-size: 18px;
             font-weight: 700;
             border: none;
             outline: none;
-            width: 100%;
+            flex: 1;
+            min-width: 120px;
         }
 
         .folder-select-header {
-            padding: 6px 10px;
+            padding: 6px 8px;
             border-radius: var(--radius-md);
             border: 1px solid var(--border);
-            font-size: 13px;
+            font-size: 12px;
             outline: none;
             background: #f8fafc;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
         }
 
         /* Toolbar Styling */
@@ -240,14 +276,16 @@
             border: 1px solid var(--border);
             border-radius: var(--radius-md);
             align-items: center;
+            max-height: 90px;
+            overflow-y: auto;
         }
 
         .toolbar button, .toolbar select, .toolbar input[type="color"] {
-            padding: 4px 8px;
+            padding: 4px 6px;
             background: #f8fafc;
             border: 1px solid var(--border);
             border-radius: 4px;
-            font-size: 12px;
+            font-size: 11px;
             cursor: pointer;
             outline: none;
             height: 28px;
@@ -257,13 +295,13 @@
         }
 
         .toolbar button:hover, .toolbar select:hover { background: #e2e8f0; }
-        .toolbar input[type="color"] { padding: 1px; width: 28px; }
+        .toolbar input[type="color"] { padding: 1px; width: 26px; }
 
         .toolbar-separator {
             width: 1px;
             height: 18px;
             background: var(--border);
-            margin: 0 3px;
+            margin: 0 2px;
         }
 
         /* Editor Wrapper */
@@ -279,13 +317,14 @@
 
         .rich-editor {
             flex: 1;
-            padding: 24px;
+            padding: 16px;
             border: 1px solid var(--border);
             outline: none;
             overflow-y: auto;
             font-size: 15px;
             line-height: 1.6;
             transition: background 0.3s, color 0.3s;
+            background: white;
         }
 
         .rich-editor table {
@@ -375,6 +414,64 @@
         /* Print Container Elements */
         .pdf-print-header, .pdf-print-footer { display: none; }
 
+        /* ================= MOBILE RESPONSIVE STYLES ================= */
+        @media (max-width: 768px) {
+            body {
+                padding: 0;
+                height: 100vh;
+            }
+
+            .app-window {
+                height: 100vh;
+                max-width: 100%;
+                border-radius: 0;
+                border: none;
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 80%;
+                height: 100%;
+                transition: left 0.3s ease-in-out;
+                z-index: 100;
+                box-shadow: 5px 0 15px rgba(0,0,0,0.1);
+            }
+
+            .sidebar.mobile-open {
+                left: 0;
+            }
+
+            .mobile-close-sidebar {
+                display: block;
+            }
+
+            .mobile-menu-toggle {
+                display: flex;
+            }
+
+            .main-editor {
+                padding: 10px;
+                height: 100vh;
+            }
+
+            .editor-header {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 6px;
+            }
+
+            .header-actions {
+                justify-content: space-between;
+            }
+
+            .toolbar {
+                max-height: 110px;
+            }
+        }
+
         /* PRO PDF / PRINT STYLES */
         @media print {
             @page {
@@ -391,7 +488,7 @@
                 font-family: 'SolaimanLipi', 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif !important;
             }
 
-            .sidebar, .toolbar, .editor-header, .status-bar, .context-menu, .lock-overlay {
+            .sidebar, .toolbar, .editor-header, .status-bar, .context-menu, .lock-overlay, .mobile-menu-toggle {
                 display: none !important;
             }
 
@@ -474,9 +571,10 @@
 
     <div class="app-window">
         <!-- Sidebar -->
-        <aside class="sidebar">
+        <aside class="sidebar" id="appSidebar">
             <div class="brand">
                 <h2>☁️ Workspace</h2>
+                <button class="mobile-close-sidebar" onclick="toggleMobileSidebar()">❌</button>
             </div>
 
             <div class="sidebar-actions">
@@ -505,32 +603,33 @@
         <main class="main-editor">
             <!-- Header -->
             <div class="editor-header">
-                <input type="text" id="activeTitle" placeholder="Untitled Note" oninput="updateCurrentNote()">
+                <div style="display: flex; align-items: center; gap: 8px; width: 100%;">
+                    <button class="mobile-menu-toggle" onclick="toggleMobileSidebar()">📁 Notes</button>
+                    <input type="text" id="activeTitle" placeholder="Untitled Note" oninput="updateCurrentNote()">
+                </div>
                 
-                <select id="noteFolderSelect" class="folder-select-header" onchange="assignFolderToNote(this.value)">
-                    <option value="">📁 No Folder</option>
-                </select>
-
-                <div style="display: flex; gap: 6px;">
-                    <button class="btn btn-outline" onclick="exportToPDF()">📄 Export PDF</button>
-                    <button class="btn btn-outline lock-btn" id="lockToggleBtn" onclick="toggleNoteLock()">🔒 Set PIN</button>
-                    <button class="btn btn-outline danger-btn" onclick="deleteCurrentNote()">Delete</button>
+                <div class="header-actions">
+                    <select id="noteFolderSelect" class="folder-select-header" onchange="assignFolderToNote(this.value)">
+                        <option value="">📁 No Folder</option>
+                    </select>
+                    <button class="btn btn-outline btn-sm" onclick="exportToPDF()">📄 PDF</button>
+                    <button class="btn btn-outline lock-btn btn-sm" id="lockToggleBtn" onclick="toggleNoteLock()">🔒 PIN</button>
+                    <button class="btn btn-outline danger-btn btn-sm" onclick="deleteCurrentNote()">Delete</button>
                 </div>
             </div>
 
             <!-- Formatting Toolbar -->
             <div class="toolbar" id="formattingToolbar">
-                <button onclick="formatDoc('undo')" title="Undo (Ctrl+Z)">↩️ Undo</button>
-                <button onclick="formatDoc('redo')" title="Redo (Ctrl+Y)">↪️ Redo</button>
+                <button onclick="formatDoc('undo')" title="Undo">↩️</button>
+                <button onclick="formatDoc('redo')" title="Redo">↪️</button>
 
                 <div class="toolbar-separator"></div>
 
                 <select onchange="formatDoc('formatBlock', this.value)">
-                    <option value="P">Normal Text</option>
-                    <option value="H1">Heading 1</option>
-                    <option value="H2">Heading 2</option>
-                    <option value="H3">Heading 3</option>
-                    <option value="BLOCKQUOTE">Quote</option>
+                    <option value="P">Normal</option>
+                    <option value="H1">H1</option>
+                    <option value="H2">H2</option>
+                    <option value="H3">H3</option>
                 </select>
 
                 <!-- Font Family Selection -->
@@ -539,18 +638,18 @@
                         <option value="SolaimanLipi" selected>SolaimanLipi</option>
                         <option value="Hind Siliguri">Hind Siliguri</option>
                         <option value="Anek Bangla">Anek Bangla</option>
-                        <option value="Noto Sans Bengali">Noto Sans Bengali</option>
-                        <option value="Noto Serif Bengali">Noto Serif Bengali</option>
+                        <option value="Noto Sans Bengali">Noto Sans</option>
+                        <option value="Noto Serif Bengali">Noto Serif</option>
                     </optgroup>
                     <optgroup label="English Fonts">
                         <option value="Plus Jakarta Sans">Plus Jakarta</option>
-                        <option value="Roboto">Roboto (Clean)</option>
-                        <option value="Montserrat">Montserrat (Modern)</option>
-                        <option value="Playfair Display">Playfair (Serif)</option>
-                        <option value="Pacifico">Pacifico (Cursive)</option>
-                        <option value="Oswald">Oswald (Bold Condensed)</option>
+                        <option value="Roboto">Roboto</option>
+                        <option value="Montserrat">Montserrat</option>
+                        <option value="Playfair Display">Playfair</option>
+                        <option value="Pacifico">Pacifico</option>
+                        <option value="Oswald">Oswald</option>
                         <option value="Times New Roman">Times New Roman</option>
-                        <option value="Courier New">Monospace (Code)</option>
+                        <option value="Courier New">Monospace</option>
                     </optgroup>
                 </select>
 
@@ -564,9 +663,6 @@
                     <option value="24px">24px</option>
                     <option value="28px">28px</option>
                     <option value="32px">32px</option>
-                    <option value="36px">36px</option>
-                    <option value="48px">48px</option>
-                    <option value="64px">64px</option>
                 </select>
 
                 <div class="toolbar-separator"></div>
@@ -576,39 +672,36 @@
                 <button onclick="formatDoc('italic')" title="Italic"><i>I</i></button>
                 <button onclick="formatDoc('strikeThrough')" title="Strikethrough"><s>S</s></button>
                 
-                <button onclick="formatDoc('superscript')" title="Superscript (X²)">X²</button>
-                <button onclick="formatDoc('subscript')" title="Subscript (X₂)">X₂</button>
+                <button onclick="formatDoc('superscript')" title="Superscript">X²</button>
+                <button onclick="formatDoc('subscript')" title="Subscript">X₂</button>
 
                 <div class="toolbar-separator"></div>
 
-                <label style="font-size: 10px; color: var(--text-secondary);">Color:</label>
                 <input type="color" onchange="formatDoc('foreColor', this.value)" title="Text Color" value="#0f172a">
-                
-                <label style="font-size: 10px; color: var(--text-secondary);">BG:</label>
                 <input type="color" onchange="formatDoc('hiliteColor', this.value)" title="Highlight Color" value="#ffffff">
 
                 <div class="toolbar-separator"></div>
 
-                <button onclick="insertTable()" title="Insert Table">📊 Insert Table</button>
+                <button onclick="insertTable()" title="Insert Table">📊 Table</button>
                 <select onchange="handleTableAction(this)" title="Table Tools">
-                    <option value="" disabled selected>🛠️ Table Options</option>
-                    <option value="addRowAbove">➕ Add Row Above</option>
-                    <option value="addRowBelow">➕ Add Row Below</option>
-                    <option value="addColLeft">➕ Add Column Left</option>
-                    <option value="addColRight">➕ Add Column Right</option>
+                    <option value="" disabled selected>🛠️ Table Ops</option>
+                    <option value="addRowAbove">➕ Row Above</option>
+                    <option value="addRowBelow">➕ Row Below</option>
+                    <option value="addColLeft">➕ Col Left</option>
+                    <option value="addColRight">➕ Col Right</option>
                     <option value="deleteRow">❌ Delete Row</option>
-                    <option value="deleteCol">❌ Delete Column</option>
+                    <option value="deleteCol">❌ Delete Col</option>
                     <option value="deleteTable">🗑️ Delete Table</option>
                 </select>
 
                 <div class="toolbar-separator"></div>
 
-                <select onchange="handleAlignmentChange(this)" title="Text Alignment">
+                <select onchange="handleAlignmentChange(this)" title="Alignment">
                     <option value="" disabled selected>≡ Align</option>
-                    <option value="justifyLeft">⬅️ Align Left (বামপাশে)</option>
-                    <option value="justifyCenter">↔️ Align Center (মাঝখানে)</option>
-                    <option value="justifyRight">➡️ Align Right (ডানপাশে)</option>
-                    <option value="justifyFull">↔️ Justify (উভয়পাশে সমান)</option>
+                    <option value="justifyLeft">Left</option>
+                    <option value="justifyCenter">Center</option>
+                    <option value="justifyRight">Right</option>
+                    <option value="justifyFull">Justify</option>
                 </select>
 
                 <div class="toolbar-separator"></div>
@@ -619,9 +712,7 @@
 
                 <div class="toolbar-separator"></div>
 
-                <button onclick="deleteSelection()" title="Delete Selected Text/Item" style="color: var(--danger);">🗑️ Delete</button>
-
-                <select id="themeSelect" onchange="changeNoteTheme(this.value)" title="Change Body Theme">
+                <select id="themeSelect" onchange="changeNoteTheme(this.value)" title="Theme">
                     <option value="theme-classic">⚪ Classic</option>
                     <option value="theme-dark">🌙 Dark</option>
                     <option value="theme-sepia">📜 Sepia</option>
@@ -629,7 +720,7 @@
                     <option value="theme-lavender">🦄 Lavender</option>
                 </select>
 
-                <button onclick="formatDoc('removeFormat')" title="Clear Formatting">🧹 Clear</button>
+                <button onclick="formatDoc('removeFormat')" title="Clear Formatting">🧹</button>
             </div>
             
             <!-- Editor Wrapper -->
@@ -677,7 +768,6 @@
 
     <script>
         /* ================= GOOGLE API CONFIGURATION ================= */
-        // আপনার Google Cloud Console থেকে প্রাপ্ত CLIENT_ID টি নিচে বসান
         const CLIENT_ID = '481673684535-49aoke5om5bddo969vc79jhs7lqtg5bf.apps.googleusercontent.com'; 
         const SCOPES = 'https://www.googleapis.com/auth/drive.appdata';
 
@@ -705,12 +795,15 @@
             loadActiveNote();
             setupTableContextMenu();
 
-            // Initialize Google Scripts
             gapi.load('client', initGapiClient);
             initGsiClient();
         });
 
-        /* --- Google Drive API Methods --- */
+        function toggleMobileSidebar() {
+            const sidebar = document.getElementById('appSidebar');
+            sidebar.classList.toggle('mobile-open');
+        }
+
         async function initGapiClient() {
             await gapi.client.init({
                 discoveryDocs: ['https://www.googleapis.com/discovery/v1/apis/drive/v3/rest'],
@@ -859,12 +952,6 @@
             updateCurrentNote();
         }
 
-        function deleteSelection() {
-            document.execCommand('delete', false, null);
-            updateCurrentNote();
-        }
-
-        /* --- Folder Functions --- */
         function createNewFolder() {
             const folderName = prompt("নতুন ফোল্ডারের নাম লিখুন:");
             if (!folderName || !folderName.trim()) return;
@@ -909,6 +996,7 @@
                 activeFolderId = 'all';
                 renderFolders();
                 renderNotes();
+                if(window.innerWidth <= 768) toggleMobileSidebar();
             };
             allItem.innerHTML = `<span>📚 All Notes</span>`;
             container.appendChild(allItem);
@@ -920,6 +1008,7 @@
                     activeFolderId = f.id;
                     renderFolders();
                     renderNotes();
+                    if(window.innerWidth <= 768) toggleMobileSidebar();
                 };
                 item.innerHTML = `
                     <span>📁 ${escapeHtml(f.name)}</span>
@@ -958,7 +1047,6 @@
             }
         }
 
-        /* --- Table Functions --- */
         function insertTable() {
             const rows = prompt("কতগুলো রো (Rows) চান?", "3");
             const cols = prompt("কতগুলো কলাম (Columns) চান?", "3");
@@ -976,7 +1064,6 @@
                     }
                     tableHtml += '</tr>';
                 }
-                // টেবিলের পরে একটি খালি প্যারাগ্রাফ যোগ করা হলো যাতে সহজে নিচে লেখা যায়
                 tableHtml += '</tbody></table><p><br></p>';
                 document.execCommand('insertHTML', false, tableHtml);
                 updateCurrentNote();
@@ -1086,7 +1173,7 @@
                     if (el.tagName === 'TD' || el.tagName === 'TH') {
                         e.preventDefault();
                         currentTargetCell = el;
-                        menu.style.left = `${e.clientX - 220}px`;
+                        menu.style.left = `${e.clientX - 100}px`;
                         menu.style.top = `${e.clientY - 20}px`;
                         menu.style.display = 'block';
                         return;
@@ -1101,7 +1188,6 @@
             });
         }
 
-        /* --- PDF Export --- */
         function exportToPDF() {
             const note = notes.find(n => n.id === activeNoteId);
             if (!note) return;
@@ -1141,6 +1227,7 @@
             triggerAutoSync();
             renderNotes();
             loadActiveNote();
+            if(window.innerWidth <= 768) toggleMobileSidebar();
         }
 
         function loadActiveNote() {
@@ -1172,7 +1259,7 @@
                 editor.className = 'rich-editor ' + currentTheme;
                 document.getElementById('themeSelect').value = currentTheme;
 
-                lockToggleBtn.innerText = note.isLocked ? '🔓 Remove Lock' : '🔒 Set PIN';
+                lockToggleBtn.innerText = note.isLocked ? '🔓 Unlock' : '🔒 PIN';
             }
         }
 
@@ -1275,6 +1362,7 @@
                     activeNoteId = note.id;
                     renderNotes();
                     loadActiveNote();
+                    if(window.innerWidth <= 768) toggleMobileSidebar();
                 };
 
                 const cleanContentPreview = stripHtml(note.content);
