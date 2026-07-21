@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pro Workspace - Google Auto Sync</title>
+    <title>Pro Word & Note Workspace with Align Options & Folders</title>
     
-    <!-- Google Fonts -->
+    <!-- Google Fonts: English & Bengali -->
     <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;600&family=Hind+Siliguri:wght@400;600&family=Montserrat:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Serif+Bengali:wght@400;600&family=Oswald:wght@400;600&family=Pacifico&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;600&family=Roboto:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
     
     <!-- SolaimanLipi Font CDN -->
@@ -31,6 +31,7 @@
             --shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
         }
 
+        /* Note Body Themes */
         .theme-classic { background-color: #ffffff !important; color: #0f172a !important; }
         .theme-dark { background-color: #1e293b !important; color: #f8fafc !important; }
         .theme-sepia { background-color: #fbf0d9 !important; color: #5f4b32 !important; }
@@ -67,6 +68,7 @@
             overflow: hidden;
         }
 
+        /* Sidebar */
         .sidebar {
             background: var(--bg-sidebar);
             border-right: 1px solid var(--border);
@@ -99,6 +101,7 @@
             outline: none;
         }
 
+        /* Folder Section Styles */
         .folders-container {
             display: flex;
             flex-direction: column;
@@ -132,7 +135,7 @@
         }
         .folder-item:hover .delete-folder-btn { display: block; }
 
-        /* Google Sync Box */
+        /* Google Sync Card */
         .sync-card {
             background: var(--bg-main);
             border: 1px solid var(--border);
@@ -189,6 +192,7 @@
         .note-item h4 { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .note-item p { font-size: 11px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
+        /* Main Editor */
         .main-editor {
             display: flex;
             flex-direction: column;
@@ -226,6 +230,7 @@
             background: #f8fafc;
         }
 
+        /* Toolbar Styling */
         .toolbar {
             display: flex;
             flex-wrap: wrap;
@@ -261,6 +266,7 @@
             margin: 0 3px;
         }
 
+        /* Editor Wrapper */
         .editor-wrapper {
             flex: 1;
             display: flex;
@@ -300,6 +306,61 @@
 
         .rich-editor th { background-color: rgba(0,0,0,0.05); }
 
+        .context-menu {
+            position: absolute;
+            display: none;
+            background: white;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            border-radius: var(--radius-md);
+            z-index: 1000;
+            padding: 4px;
+            min-width: 160px;
+        }
+
+        .context-menu button {
+            width: 100%;
+            padding: 6px 10px;
+            background: none;
+            border: none;
+            text-align: left;
+            cursor: pointer;
+            font-size: 12px;
+            color: var(--text-primary);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .context-menu button:hover { background: #f1f5f9; }
+        .context-menu button.danger-option { color: var(--danger); }
+        .context-menu button.danger-option:hover { background: #fee2e2; }
+
+        .lock-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            z-index: 10;
+        }
+
+        .lock-input-group { display: flex; gap: 8px; }
+        .lock-input-group input {
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            outline: none;
+            width: 140px;
+            text-align: center;
+            font-size: 15px;
+            letter-spacing: 2px;
+        }
+
         .status-bar {
             font-size: 11px;
             color: var(--text-secondary);
@@ -308,6 +369,105 @@
 
         .danger-btn { color: var(--danger); border-color: #fee2e2; }
         .danger-btn:hover { background: #fef2f2; }
+        .lock-btn { color: var(--warning); border-color: #fef3c7; }
+        .lock-btn:hover { background: #fffbeb; }
+
+        /* Print Container Elements */
+        .pdf-print-header, .pdf-print-footer { display: none; }
+
+        /* PRO PDF / PRINT STYLES */
+        @media print {
+            @page {
+                size: A4;
+                margin: 15mm 15mm 15mm 15mm;
+            }
+
+            body {
+                background: white !important;
+                color: #0f172a !important;
+                padding: 0 !important;
+                height: auto !important;
+                display: block !important;
+                font-family: 'SolaimanLipi', 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif !important;
+            }
+
+            .sidebar, .toolbar, .editor-header, .status-bar, .context-menu, .lock-overlay {
+                display: none !important;
+            }
+
+            .app-window, .main-editor, .editor-wrapper {
+                display: block !important;
+                border: none !important;
+                box-shadow: none !important;
+                width: 100% !important;
+                height: auto !important;
+                padding: 0 !important;
+                background: white !important;
+                overflow: visible !important;
+            }
+
+            .pdf-print-header {
+                display: flex !important;
+                justify-content: space-between;
+                align-items: flex-end;
+                border-bottom: 2px solid #2563eb;
+                padding-bottom: 12px;
+                margin-bottom: 24px;
+            }
+
+            .pdf-print-header .pdf-title {
+                font-size: 24px;
+                font-weight: 700;
+                color: #0f172a;
+                margin: 0;
+            }
+
+            .pdf-print-header .pdf-meta {
+                font-size: 11px;
+                color: #64748b;
+                text-align: right;
+            }
+
+            .rich-editor {
+                border: none !important;
+                padding: 0 !important;
+                font-size: 14px !important;
+                line-height: 1.7 !important;
+                color: #1e293b !important;
+                background: transparent !important;
+            }
+
+            .rich-editor table {
+                width: 100% !important;
+                border-collapse: collapse !important;
+                margin: 16px 0 !important;
+                page-break-inside: avoid;
+            }
+
+            .rich-editor th {
+                background-color: #f1f5f9 !important;
+                color: #0f172a !important;
+                font-weight: 600 !important;
+                border: 1px solid #cbd5e1 !important;
+                padding: 8px 12px !important;
+            }
+
+            .rich-editor td {
+                border: 1px solid #cbd5e1 !important;
+                padding: 8px 12px !important;
+            }
+
+            .pdf-print-footer {
+                display: flex !important;
+                justify-content: space-between;
+                align-items: center;
+                border-top: 1px solid #e2e8f0;
+                padding-top: 10px;
+                margin-top: 40px;
+                font-size: 10px;
+                color: #94a3b8;
+            }
+        }
     </style>
 </head>
 <body>
@@ -328,7 +488,7 @@
                 <input type="text" id="searchInput" placeholder="Search notes..." oninput="renderNotes()">
             </div>
 
-            <!-- Folders List -->
+            <!-- Folders Container -->
             <div class="folders-container" id="foldersList"></div>
 
             <!-- Google Cloud Auto-Sync Card -->
@@ -343,6 +503,7 @@
 
         <!-- Main Editor -->
         <main class="main-editor">
+            <!-- Header -->
             <div class="editor-header">
                 <input type="text" id="activeTitle" placeholder="Untitled Note" oninput="updateCurrentNote()">
                 
@@ -351,41 +512,173 @@
                 </select>
 
                 <div style="display: flex; gap: 6px;">
+                    <button class="btn btn-outline" onclick="exportToPDF()">📄 Export PDF</button>
+                    <button class="btn btn-outline lock-btn" id="lockToggleBtn" onclick="toggleNoteLock()">🔒 Set PIN</button>
                     <button class="btn btn-outline danger-btn" onclick="deleteCurrentNote()">Delete</button>
                 </div>
             </div>
 
+            <!-- Formatting Toolbar -->
             <div class="toolbar" id="formattingToolbar">
-                <button onclick="formatDoc('undo')">↩️ Undo</button>
-                <button onclick="formatDoc('redo')">↪️ Redo</button>
+                <button onclick="formatDoc('undo')" title="Undo (Ctrl+Z)">↩️ Undo</button>
+                <button onclick="formatDoc('redo')" title="Redo (Ctrl+Y)">↪️ Redo</button>
+
                 <div class="toolbar-separator"></div>
 
-                <select onchange="changeFontFamily(this.value)">
-                    <option value="SolaimanLipi" selected>SolaimanLipi</option>
-                    <option value="Hind Siliguri">Hind Siliguri</option>
-                    <option value="Anek Bangla">Anek Bangla</option>
-                    <option value="Plus Jakarta Sans">Plus Jakarta</option>
-                    <option value="Roboto">Roboto</option>
+                <select onchange="formatDoc('formatBlock', this.value)">
+                    <option value="P">Normal Text</option>
+                    <option value="H1">Heading 1</option>
+                    <option value="H2">Heading 2</option>
+                    <option value="H3">Heading 3</option>
+                    <option value="BLOCKQUOTE">Quote</option>
+                </select>
+
+                <!-- Font Family Selection -->
+                <select onchange="changeFontFamily(this.value)" title="Font Style">
+                    <optgroup label="Bengali Fonts">
+                        <option value="SolaimanLipi" selected>SolaimanLipi</option>
+                        <option value="Hind Siliguri">Hind Siliguri</option>
+                        <option value="Anek Bangla">Anek Bangla</option>
+                        <option value="Noto Sans Bengali">Noto Sans Bengali</option>
+                        <option value="Noto Serif Bengali">Noto Serif Bengali</option>
+                    </optgroup>
+                    <optgroup label="English Fonts">
+                        <option value="Plus Jakarta Sans">Plus Jakarta</option>
+                        <option value="Roboto">Roboto (Clean)</option>
+                        <option value="Montserrat">Montserrat (Modern)</option>
+                        <option value="Playfair Display">Playfair (Serif)</option>
+                        <option value="Pacifico">Pacifico (Cursive)</option>
+                        <option value="Oswald">Oswald (Bold Condensed)</option>
+                        <option value="Times New Roman">Times New Roman</option>
+                        <option value="Courier New">Monospace (Code)</option>
+                    </optgroup>
+                </select>
+
+                <select onchange="changeFontSize(this.value)" title="Font Size">
+                    <option value="" disabled selected>Size</option>
+                    <option value="12px">12px</option>
+                    <option value="14px">14px</option>
+                    <option value="16px">16px</option>
+                    <option value="18px">18px</option>
+                    <option value="20px">20px</option>
+                    <option value="24px">24px</option>
+                    <option value="28px">28px</option>
+                    <option value="32px">32px</option>
+                    <option value="36px">36px</option>
+                    <option value="48px">48px</option>
+                    <option value="64px">64px</option>
                 </select>
 
                 <div class="toolbar-separator"></div>
-                <button onclick="formatDoc('bold')"><b>B</b></button>
-                <button onclick="formatDoc('italic')"><i>I</i></button>
-                <button onclick="formatDoc('underline')"><u>U</u></button>
+
+                <button onclick="formatDoc('bold')" title="Bold"><b>B</b></button>
+                <button onclick="formatDoc('underline')" title="Underline"><u>U</u></button>
+                <button onclick="formatDoc('italic')" title="Italic"><i>I</i></button>
+                <button onclick="formatDoc('strikeThrough')" title="Strikethrough"><s>S</s></button>
+                
+                <button onclick="formatDoc('superscript')" title="Superscript (X²)">X²</button>
+                <button onclick="formatDoc('subscript')" title="Subscript (X₂)">X₂</button>
+
+                <div class="toolbar-separator"></div>
+
+                <label style="font-size: 10px; color: var(--text-secondary);">Color:</label>
+                <input type="color" onchange="formatDoc('foreColor', this.value)" title="Text Color" value="#0f172a">
+                
+                <label style="font-size: 10px; color: var(--text-secondary);">BG:</label>
+                <input type="color" onchange="formatDoc('hiliteColor', this.value)" title="Highlight Color" value="#ffffff">
+
+                <div class="toolbar-separator"></div>
+
+                <button onclick="insertTable()" title="Insert Table">📊 Insert Table</button>
+                <select onchange="handleTableAction(this)" title="Table Tools">
+                    <option value="" disabled selected>🛠️ Table Options</option>
+                    <option value="addRowAbove">➕ Add Row Above</option>
+                    <option value="addRowBelow">➕ Add Row Below</option>
+                    <option value="addColLeft">➕ Add Column Left</option>
+                    <option value="addColRight">➕ Add Column Right</option>
+                    <option value="deleteRow">❌ Delete Row</option>
+                    <option value="deleteCol">❌ Delete Column</option>
+                    <option value="deleteTable">🗑️ Delete Table</option>
+                </select>
+
+                <div class="toolbar-separator"></div>
+
+                <select onchange="handleAlignmentChange(this)" title="Text Alignment">
+                    <option value="" disabled selected>≡ Align</option>
+                    <option value="justifyLeft">⬅️ Align Left (বামপাশে)</option>
+                    <option value="justifyCenter">↔️ Align Center (মাঝখানে)</option>
+                    <option value="justifyRight">➡️ Align Right (ডানপাশে)</option>
+                    <option value="justifyFull">↔️ Justify (উভয়পাশে সমান)</option>
+                </select>
+
+                <div class="toolbar-separator"></div>
+
+                <button onclick="formatDoc('insertUnorderedList')" title="Bullet List">• List</button>
+                <button onclick="formatDoc('insertOrderedList')" title="Numbered List">1. List</button>
+                <button onclick="formatDoc('insertHorizontalRule')" title="Insert Line">— Line</button>
+
+                <div class="toolbar-separator"></div>
+
+                <button onclick="deleteSelection()" title="Delete Selected Text/Item" style="color: var(--danger);">🗑️ Delete</button>
+
+                <select id="themeSelect" onchange="changeNoteTheme(this.value)" title="Change Body Theme">
+                    <option value="theme-classic">⚪ Classic</option>
+                    <option value="theme-dark">🌙 Dark</option>
+                    <option value="theme-sepia">📜 Sepia</option>
+                    <option value="theme-mint">🍃 Mint</option>
+                    <option value="theme-lavender">🦄 Lavender</option>
+                </select>
+
+                <button onclick="formatDoc('removeFormat')" title="Clear Formatting">🧹 Clear</button>
             </div>
             
+            <!-- Editor Wrapper -->
             <div class="editor-wrapper">
-                <div id="richEditor" class="rich-editor theme-classic" contenteditable="true" placeholder="Start typing..." oninput="updateCurrentNote()"></div>
+                <div class="pdf-print-header">
+                    <h1 class="pdf-title" id="pdfPrintTitle">Document</h1>
+                    <div class="pdf-meta">
+                        <div id="pdfPrintDate">Date: --</div>
+                        <div>Generated by Pro Workspace</div>
+                    </div>
+                </div>
+
+                <div id="richEditor" class="rich-editor theme-classic" contenteditable="true" placeholder="Start typing your document..." oninput="updateCurrentNote()"></div>
+
+                <div class="pdf-print-footer">
+                    <span>Confidential & Personal Workspace Note</span>
+                    <span>Page Document</span>
+                </div>
+
+                <div id="tableContextMenu" class="context-menu">
+                    <button onclick="tableAction('addRowAbove')">➕ Row Above</button>
+                    <button onclick="tableAction('addRowBelow')">➕ Row Below</button>
+                    <button onclick="tableAction('addColLeft')">➕ Column Left</button>
+                    <button onclick="tableAction('addColRight')">➕ Column Right</button>
+                    <hr style="border: none; border-top: 1px solid var(--border); margin: 4px 0;">
+                    <button onclick="tableAction('deleteRow')" class="danger-option">❌ Delete Row</button>
+                    <button onclick="tableAction('deleteCol')" class="danger-option">❌ Delete Column</button>
+                    <button onclick="tableAction('deleteTable')" class="danger-option">🗑️ Delete Table</button>
+                </div>
+
+                <div id="lockView" class="lock-overlay" style="display: none;">
+                    <span style="font-size: 32px;">🔒</span>
+                    <h3 style="font-size: 14px; color: var(--text-secondary);">Enter PIN to view content</h3>
+                    <div class="lock-input-group">
+                        <input type="password" id="unlockPinInput" maxlength="6" placeholder="PIN">
+                        <button class="btn btn-primary" onclick="unlockActiveNote()">Unlock</button>
+                    </div>
+                    <p id="lockErrorMsg" style="color: var(--danger); font-size: 11px; display: none;">Incorrect PIN!</p>
+                </div>
             </div>
 
-            <div class="status-bar" id="statusMsg">Local Storage Active</div>
+            <div class="status-bar" id="statusMsg">Local Storage Synced</div>
         </main>
     </div>
 
     <script>
         /* ================= GOOGLE API CONFIGURATION ================= */
         // আপনার Google Cloud Console থেকে প্রাপ্ত CLIENT_ID টি নিচে বসান
-        const CLIENT_ID = 'YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com'; 
+        const CLIENT_ID = '481673684535-49aoke5om5bddo969vc79jhs7lqtg5bf.apps.googleusercontent.com.apps.googleusercontent.com'; 
         const SCOPES = 'https://www.googleapis.com/auth/drive.appdata';
 
         let tokenClient;
@@ -398,21 +691,26 @@
         let folders = JSON.parse(localStorage.getItem('workspace_folders_v1')) || [];
         let activeNoteId = null;
         let activeFolderId = 'all';
+        let unlockedNotes = new Set(); 
+        let currentTargetCell = null;
 
         document.addEventListener('DOMContentLoaded', () => {
-            if (notes.length > 0) activeNoteId = notes[0].id;
-            else createNewNote();
-            
+            if (notes.length > 0) {
+                activeNoteId = notes[0].id;
+            } else {
+                createNewNote();
+            }
             renderFolders();
             renderNotes();
             loadActiveNote();
-            
-            // Initialize Google Identity Scripts
+            setupTableContextMenu();
+
+            // Initialize Google Scripts
             gapi.load('client', initGapiClient);
             initGsiClient();
         });
 
-        /* --- Google Drive API Logic --- */
+        /* --- Google Drive API Methods --- */
         async function initGapiClient() {
             await gapi.client.init({
                 discoveryDocs: ['https://www.googleapis.com/discovery/v1/apis/drive/v3/rest'],
@@ -426,8 +724,8 @@
                 scope: SCOPES,
                 callback: async (resp) => {
                     if (resp.error) return;
-                    document.getElementById('googleAuthBtn').innerText = '🟢 Connected (Google Drive)';
-                    document.getElementById('userStatus').innerText = 'Google Auto-Sync active';
+                    document.getElementById('googleAuthBtn').innerText = '🟢 Connected';
+                    document.getElementById('userStatus').innerText = 'Google Auto-Sync Active';
                     showStatus('Connected to Google Drive');
                     await syncWithGoogleDrive();
                 },
@@ -436,14 +734,13 @@
         }
 
         function handleAuthClick() {
-            if (!gapiInited || !gsisInited) return alert('Google API loading, please wait...');
+            if (!gapiInited || !gsisInited) return alert('Google Services standard loading, please wait...');
             tokenClient.requestAccessToken({ prompt: 'consent' });
         }
 
         async function syncWithGoogleDrive() {
             showStatus('Checking Google Drive data...');
             try {
-                // Check if file exists in Drive AppData
                 const res = await gapi.client.drive.files.list({
                     q: "name='workspace_backup.json'",
                     spaces: 'appDataFolder',
@@ -453,7 +750,6 @@
                 const files = res.result.files;
                 if (files && files.length > 0) {
                     driveFileId = files[0].id;
-                    // Load data from Google Drive
                     const fileData = await gapi.client.drive.files.get({
                         fileId: driveFileId,
                         alt: 'media'
@@ -469,7 +765,6 @@
                         showStatus('Auto-loaded from Google Drive!');
                     }
                 } else {
-                    // Create new file on Google Drive
                     await saveToGoogleDrive();
                 }
             } catch (err) {
@@ -479,17 +774,13 @@
         }
 
         async function saveToGoogleDrive() {
-            if (!gapi.client.getToken()) return; // Not signed in
+            if (!gapi.client.getToken()) return;
             
             const content = JSON.stringify({ notes, folders });
             const blob = new Blob([content], { type: 'application/json' });
 
             if (!driveFileId) {
-                // Create file
-                const metadata = {
-                    name: 'workspace_backup.json',
-                    parents: ['appDataFolder']
-                };
+                const metadata = { name: 'workspace_backup.json', parents: ['appDataFolder'] };
                 const form = new FormData();
                 form.append('metadata', new Blob([JSON.stringify(metadata)], { type: 'application/json' }));
                 form.append('file', blob);
@@ -502,7 +793,6 @@
                 const data = await res.json();
                 driveFileId = data.id;
             } else {
-                // Update file
                 await fetch(`https://www.googleapis.com/upload/drive/v3/files/${driveFileId}?uploadType=media`, {
                     method: 'PATCH',
                     headers: new Headers({
@@ -515,10 +805,8 @@
             showStatus('Auto-saved to Google Drive');
         }
 
-        /* --- Local Note Operations --- */
         function triggerAutoSync() {
             saveLocal();
-            // Debounce Google Drive Save (Save 2 seconds after typing stops)
             clearTimeout(autoSyncTimer);
             autoSyncTimer = setTimeout(() => {
                 saveToGoogleDrive();
@@ -526,7 +814,9 @@
         }
 
         function showStatus(msg) {
-            document.getElementById('statusMsg').innerText = msg;
+            const status = document.getElementById('statusMsg');
+            status.innerText = msg;
+            setTimeout(() => { status.innerText = 'Local Storage Synced'; }, 3000);
         }
 
         function formatDoc(cmd, value = null) {
@@ -535,32 +825,315 @@
         }
 
         function changeFontFamily(fontName) {
-            document.execCommand('fontName', false, fontName);
+            const selection = window.getSelection();
+            if (!selection.rangeCount || selection.isCollapsed) return;
+
+            const span = document.createElement('span');
+            span.style.fontFamily = `"${fontName}", 'Hind Siliguri', sans-serif`;
+
+            const range = selection.getRangeAt(0);
+            span.appendChild(range.extractContents());
+            range.insertNode(span);
+            
             updateCurrentNote();
         }
 
+        function handleAlignmentChange(selectEl) {
+            if (selectEl.value) {
+                formatDoc(selectEl.value);
+                selectEl.selectedIndex = 0;
+            }
+        }
+
+        function changeFontSize(size) {
+            const selection = window.getSelection();
+            if (!selection.rangeCount || selection.isCollapsed) return;
+
+            const span = document.createElement('span');
+            span.style.fontSize = size;
+
+            const range = selection.getRangeAt(0);
+            span.appendChild(range.extractContents());
+            range.insertNode(span);
+            
+            updateCurrentNote();
+        }
+
+        function deleteSelection() {
+            document.execCommand('delete', false, null);
+            updateCurrentNote();
+        }
+
+        /* --- Folder Functions --- */
         function createNewFolder() {
-            const folderName = prompt("ফোল্ডারের নাম লিখুন:");
-            if (!folderName) return;
-            folders.push({ id: 'folder_' + Date.now(), name: folderName });
+            const folderName = prompt("নতুন ফোল্ডারের নাম লিখুন:");
+            if (!folderName || !folderName.trim()) return;
+
+            const newFolder = {
+                id: 'folder_' + Date.now(),
+                name: folderName.trim()
+            };
+
+            folders.push(newFolder);
             triggerAutoSync();
             renderFolders();
+            updateFolderSelectDropdown();
+            showStatus("Folder created!");
+        }
+
+        function deleteFolder(folderId, event) {
+            event.stopPropagation();
+            if (!confirm("আপনি কি ফোল্ডারটি ডিলিট করতে চান? (ফোল্ডারের নোটগুলো ডিলিট হবে না)")) return;
+
+            folders = folders.filter(f => f.id !== folderId);
+            notes.forEach(n => {
+                if (n.folderId === folderId) n.folderId = null;
+            });
+
+            if (activeFolderId === folderId) activeFolderId = 'all';
+
+            triggerAutoSync();
+            renderFolders();
+            renderNotes();
+            updateFolderSelectDropdown();
+            showStatus("Folder deleted");
         }
 
         function renderFolders() {
             const container = document.getElementById('foldersList');
-            container.innerHTML = `<div class="folder-item ${activeFolderId === 'all' ? 'active' : ''}" onclick="activeFolderId='all';renderFolders();renderNotes();">📚 All Notes</div>`;
+            container.innerHTML = '';
+
+            const allItem = document.createElement('div');
+            allItem.className = `folder-item ${activeFolderId === 'all' ? 'active' : ''}`;
+            allItem.onclick = () => {
+                activeFolderId = 'all';
+                renderFolders();
+                renderNotes();
+            };
+            allItem.innerHTML = `<span>📚 All Notes</span>`;
+            container.appendChild(allItem);
+
             folders.forEach(f => {
-                container.innerHTML += `<div class="folder-item ${activeFolderId === f.id ? 'active' : ''}" onclick="activeFolderId='${f.id}';renderFolders();renderNotes();">📁 ${f.name}</div>`;
+                const item = document.createElement('div');
+                item.className = `folder-item ${activeFolderId === f.id ? 'active' : ''}`;
+                item.onclick = () => {
+                    activeFolderId = f.id;
+                    renderFolders();
+                    renderNotes();
+                };
+                item.innerHTML = `
+                    <span>📁 ${escapeHtml(f.name)}</span>
+                    <span class="delete-folder-btn" onclick="deleteFolder('${f.id}', event)">❌</span>
+                `;
+                container.appendChild(item);
             });
+
+            updateFolderSelectDropdown();
+        }
+
+        function updateFolderSelectDropdown() {
+            const select = document.getElementById('noteFolderSelect');
+            select.innerHTML = '<option value="">📁 No Folder</option>';
+
+            folders.forEach(f => {
+                const opt = document.createElement('option');
+                opt.value = f.id;
+                opt.textContent = '📁 ' + f.name;
+                select.appendChild(opt);
+            });
+
+            const currentNote = notes.find(n => n.id === activeNoteId);
+            if (currentNote) {
+                select.value = currentNote.folderId || '';
+            }
+        }
+
+        function assignFolderToNote(folderId) {
+            const currentNote = notes.find(n => n.id === activeNoteId);
+            if (currentNote) {
+                currentNote.folderId = folderId || null;
+                triggerAutoSync();
+                renderNotes();
+                showStatus("Moved to folder");
+            }
+        }
+
+        /* --- Table Functions --- */
+        function insertTable() {
+            const rows = prompt("কতগুলো রো (Rows) চান?", "3");
+            const cols = prompt("কতগুলো কলাম (Columns) চান?", "3");
+
+            if (rows && cols) {
+                let tableHtml = '<table border="1"><tbody>';
+                for (let r = 0; r < parseInt(rows); r++) {
+                    tableHtml += '<tr>';
+                    for (let c = 0; c < parseInt(cols); c++) {
+                        if (r === 0) {
+                            tableHtml += `<th>Header ${c + 1}</th>`;
+                        } else {
+                            tableHtml += `<td>Cell ${r},${c + 1}</td>`;
+                        }
+                    }
+                    tableHtml += '</tr>';
+                }
+                tableHtml += '</tbody></table><p></p>';
+                document.execCommand('insertHTML', false, tableHtml);
+                updateCurrentNote();
+            }
+        }
+
+        function getSelectedCell() {
+            const sel = window.getSelection();
+            if (!sel.rangeCount) return null;
+            let node = sel.anchorNode;
+            while (node && node !== document.getElementById('richEditor')) {
+                if (node.nodeName === 'TD' || node.nodeName === 'TH') {
+                    return node;
+                }
+                node = node.parentNode;
+            }
+            return currentTargetCell;
+        }
+
+        function handleTableAction(selectEl) {
+            const action = selectEl.value;
+            tableAction(action);
+            selectEl.value = "";
+        }
+
+        function tableAction(action) {
+            const cell = getSelectedCell();
+            if (!cell) {
+                alert("অনুগ্রহ করে টেবিলের যেকোনো সেলের (Cell) ভেতরে কার্সার রাখুন!");
+                return;
+            }
+
+            const row = cell.parentElement;
+            const table = row.parentElement.closest('table');
+            const colIndex = Array.from(row.children).indexOf(cell);
+            const rowIndex = Array.from(table.rows).indexOf(row);
+
+            switch (action) {
+                case 'addRowAbove':
+                    const newRowAbove = table.insertRow(rowIndex);
+                    for (let i = 0; i < row.children.length; i++) {
+                        const newCell = newRowAbove.insertCell(i);
+                        newCell.innerHTML = "New Cell";
+                    }
+                    showStatus("Row added above");
+                    break;
+
+                case 'addRowBelow':
+                    const newRowBelow = table.insertRow(rowIndex + 1);
+                    for (let i = 0; i < row.children.length; i++) {
+                        const newCell = newRowBelow.insertCell(i);
+                        newCell.innerHTML = "New Cell";
+                    }
+                    showStatus("Row added below");
+                    break;
+
+                case 'addColLeft':
+                    Array.from(table.rows).forEach(r => {
+                        const isHeader = r.children[colIndex].tagName === 'TH';
+                        const newCell = document.createElement(isHeader ? 'th' : 'td');
+                        newCell.innerHTML = isHeader ? "Header" : "New Cell";
+                        r.insertBefore(newCell, r.children[colIndex]);
+                    });
+                    showStatus("Column added left");
+                    break;
+
+                case 'addColRight':
+                    Array.from(table.rows).forEach(r => {
+                        const isHeader = r.children[colIndex].tagName === 'TH';
+                        const newCell = document.createElement(isHeader ? 'th' : 'td');
+                        newCell.innerHTML = isHeader ? "Header" : "New Cell";
+                        r.insertBefore(newCell, r.children[colIndex].nextSibling);
+                    });
+                    showStatus("Column added right");
+                    break;
+
+                case 'deleteRow':
+                    table.deleteRow(rowIndex);
+                    if (table.rows.length === 0) table.remove();
+                    showStatus("Row deleted");
+                    break;
+
+                case 'deleteCol':
+                    Array.from(table.rows).forEach(r => {
+                        if (r.children[colIndex]) r.children[colIndex].remove();
+                    });
+                    if (table.rows[0]?.children.length === 0) table.remove();
+                    showStatus("Column deleted");
+                    break;
+
+                case 'deleteTable':
+                    table.remove();
+                    showStatus("Table deleted");
+                    break;
+            }
+
+            updateCurrentNote();
+        }
+
+        function setupTableContextMenu() {
+            const editor = document.getElementById('richEditor');
+            const menu = document.getElementById('tableContextMenu');
+
+            editor.addEventListener('contextmenu', (e) => {
+                let el = e.target;
+                while (el && el !== editor) {
+                    if (el.tagName === 'TD' || el.tagName === 'TH') {
+                        e.preventDefault();
+                        currentTargetCell = el;
+                        menu.style.left = `${e.clientX - 220}px`;
+                        menu.style.top = `${e.clientY - 20}px`;
+                        menu.style.display = 'block';
+                        return;
+                    }
+                    el = el.parentElement;
+                }
+                menu.style.display = 'none';
+            });
+
+            document.addEventListener('click', () => {
+                menu.style.display = 'none';
+            });
+        }
+
+        /* --- PDF Export --- */
+        function exportToPDF() {
+            const note = notes.find(n => n.id === activeNoteId);
+            if (!note) return;
+
+            if (note.isLocked && !unlockedNotes.has(note.id)) {
+                alert("পিডিএফ জেনারেট করতে নোটটি আগে পিন দিয়ে আনলক করুন!");
+                return;
+            }
+
+            document.getElementById('pdfPrintTitle').innerText = note.title.trim() || 'Untitled Document';
+            const today = new Date();
+            document.getElementById('pdfPrintDate').innerText = 'Date: ' + today.toLocaleDateString();
+
+            window.print();
+        }
+
+        function changeNoteTheme(themeClass) {
+            const editor = document.getElementById('richEditor');
+            editor.className = 'rich-editor ' + themeClass;
+            updateCurrentNote();
         }
 
         function createNewNote() {
             const newNote = {
                 id: Date.now(),
-                title: 'Untitled Note',
+                title: '',
                 content: '',
-                folderId: activeFolderId !== 'all' ? activeFolderId : null
+                folderId: activeFolderId !== 'all' ? activeFolderId : null,
+                theme: 'theme-classic',
+                lineHeight: '1.6',
+                isLocked: false,
+                pin: null,
+                updatedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
             };
             notes.unshift(newNote);
             activeNoteId = newNote.id;
@@ -571,28 +1144,108 @@
 
         function loadActiveNote() {
             const note = notes.find(n => n.id === activeNoteId);
+            const editor = document.getElementById('richEditor');
+            const lockView = document.getElementById('lockView');
+            const lockToggleBtn = document.getElementById('lockToggleBtn');
+            const toolbar = document.getElementById('formattingToolbar');
+
             if (!note) return;
+
             document.getElementById('activeTitle').value = note.title;
-            document.getElementById('richEditor').innerHTML = note.content;
+            document.getElementById('noteFolderSelect').value = note.folderId || '';
+
+            if (note.isLocked && !unlockedNotes.has(note.id)) {
+                lockView.style.display = 'flex';
+                toolbar.style.opacity = '0.4';
+                toolbar.style.pointerEvents = 'none';
+                document.getElementById('unlockPinInput').value = '';
+                document.getElementById('lockErrorMsg').style.display = 'none';
+                lockToggleBtn.innerText = '🔒 Locked';
+            } else {
+                lockView.style.display = 'none';
+                toolbar.style.opacity = '1';
+                toolbar.style.pointerEvents = 'auto';
+
+                editor.innerHTML = note.content;
+                const currentTheme = note.theme || 'theme-classic';
+                editor.className = 'rich-editor ' + currentTheme;
+                document.getElementById('themeSelect').value = currentTheme;
+
+                lockToggleBtn.innerText = note.isLocked ? '🔓 Remove Lock' : '🔒 Set PIN';
+            }
+        }
+
+        function toggleNoteLock() {
+            const note = notes.find(n => n.id === activeNoteId);
+            if (!note) return;
+
+            if (note.isLocked) {
+                note.isLocked = false;
+                note.pin = null;
+                unlockedNotes.delete(note.id);
+                showStatus('Lock removed');
+            } else {
+                const pin = prompt('Set a 4 to 6 digit PIN:');
+                if (!pin || pin.trim().length < 4) {
+                    alert('PIN must be at least 4 digits.');
+                    return;
+                }
+                note.isLocked = true;
+                note.pin = pin.trim();
+                unlockedNotes.delete(note.id);
+                showStatus('Note locked!');
+            }
+
+            triggerAutoSync();
+            renderNotes();
+            loadActiveNote();
+        }
+
+        function unlockActiveNote() {
+            const note = notes.find(n => n.id === activeNoteId);
+            const pinEntered = document.getElementById('unlockPinInput').value;
+
+            if (note && note.pin === pinEntered) {
+                unlockedNotes.add(note.id);
+                loadActiveNote();
+                showStatus('Content unlocked');
+            } else {
+                document.getElementById('lockErrorMsg').style.display = 'block';
+            }
         }
 
         function updateCurrentNote() {
             if (!activeNoteId) return;
             const note = notes.find(n => n.id === activeNoteId);
+            const editor = document.getElementById('richEditor');
+
             if (note) {
                 note.title = document.getElementById('activeTitle').value;
-                note.content = document.getElementById('richEditor').innerHTML;
+                
+                if (!note.isLocked || unlockedNotes.has(note.id)) {
+                    note.content = editor.innerHTML;
+                    const classes = editor.className.split(' ');
+                    note.theme = classes.find(c => c.startsWith('theme-')) || 'theme-classic';
+                }
+                
+                note.updatedAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
                 triggerAutoSync();
                 renderNotes();
             }
         }
 
         function deleteCurrentNote() {
+            if (!activeNoteId) return;
             notes = notes.filter(n => n.id !== activeNoteId);
+            unlockedNotes.delete(activeNoteId);
             activeNoteId = notes.length > 0 ? notes[0].id : null;
             triggerAutoSync();
-                if (!activeNoteId) createNewNote();
-            else { renderNotes(); loadActiveNote(); }
+            if (!activeNoteId) createNewNote();
+            else {
+                renderNotes();
+                loadActiveNote();
+            }
+            showStatus('Note deleted');
         }
 
         function saveLocal() {
@@ -602,14 +1255,45 @@
 
         function renderNotes() {
             const list = document.getElementById('notesList');
+            const search = document.getElementById('searchInput').value.toLowerCase();
             list.innerHTML = '';
-            notes.filter(n => activeFolderId === 'all' || n.folderId === activeFolderId).forEach(note => {
+
+            const filteredNotes = notes.filter(n => {
+                const matchesFolder = activeFolderId === 'all' || n.folderId === activeFolderId;
+                const textContent = stripHtml(n.content).toLowerCase();
+                const matchesSearch = (n.title && n.title.toLowerCase().includes(search)) || 
+                                      (!n.isLocked && textContent.includes(search));
+                return matchesFolder && matchesSearch;
+            });
+
+            filteredNotes.forEach(note => {
+                const isLocked = note.isLocked && !unlockedNotes.has(note.id);
                 const item = document.createElement('div');
                 item.className = `note-item ${note.id === activeNoteId ? 'active' : ''}`;
-                item.onclick = () => { activeNoteId = note.id; renderNotes(); loadActiveNote(); };
-                item.innerHTML = `<h4>${note.title || 'Untitled'}</h4>`;
+                item.onclick = () => {
+                    activeNoteId = note.id;
+                    renderNotes();
+                    loadActiveNote();
+                };
+
+                const cleanContentPreview = stripHtml(note.content);
+
+                item.innerHTML = `
+                    <h4>${note.isLocked ? '🔒 ' : ''}${escapeHtml(note.title) || 'Untitled Note'}</h4>
+                    <p>${isLocked ? 'Enter PIN to reveal content...' : (escapeHtml(cleanContentPreview) || 'Empty note...')}</p>
+                `;
                 list.appendChild(item);
             });
+        }
+
+        function stripHtml(html) {
+            let tmp = document.createElement("DIV");
+            tmp.innerHTML = html;
+            return tmp.textContent || tmp.innerText || "";
+        }
+
+        function escapeHtml(text) {
+            return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
         }
     </script>
 </body>
