@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Workspace - Google Auto Sync</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;600&family=Hind+Siliguri:wght@400;600&family=Montserrat:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Serif+Bengali:wght@400;600&family=Oswald:wght@400;600&family=Pacifico&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;600&family=Roboto:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- SolaimanLipi Font CDN -->
+    <link href="https://cdn.jsdelivr.net/gh/lipighor/solaiman-lipi/solaiman-lipi.css" rel="stylesheet">
+
+    <!-- Google Identity Services & GAPI Client Scripts -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="https://apis.google.com/js/api.js" async defer></script>
+
+    <style>
+        :root {
+            --bg-sidebar: #f8fafc;
+            --bg-main: #ffffff;
+            --border: #e2e8f0;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --accent: #2563eb;
+            --accent-light: #eff6ff;
+            --danger: #ef4444;
+            --warning: #d97706;
+            --radius-lg: 12px;
+            --radius-md: 8px;
+            --shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .theme-classic { background-color: #ffffff !important; color: #0f172a !important; }
+        .theme-dark { background-color: #1e293b !important; color: #f8fafc !important; }
+        .theme-sepia { background-color: #fbf0d9 !important; color: #5f4b32 !important; }
+        .theme-mint { background-color: #f0fdf4 !important; color: #166534 !important; }
+        .theme-lavender { background-color: #faf5ff !important; color: #581c87 !important; }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'SolaimanLipi', 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: #cbd5e1;
+            color: var(--text-primary);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .app-window {
+            width: 100%;
+            max-width: 1300px;
+            height: 92vh;
+            background: var(--bg-main);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            background: var(--bg-sidebar);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            padding: 16px;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand h2 { font-size: 18px; font-weight: 700; }
+
+        .sidebar-actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 8px 12px;
+            background: var(--bg-main);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            outline: none;
+        }
+
+        .folders-container {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            max-height: 140px;
+            overflow-y: auto;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
+        }
+
+        .folder-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 6px 10px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: all 0.2s;
+        }
+
+        .folder-item:hover { background: #e2e8f0; color: var(--text-primary); }
+        .folder-item.active { background: var(--accent-light); color: var(--accent); }
+        .folder-item .delete-folder-btn {
+            font-size: 11px;
+            color: var(--danger);
+            display: none;
+            cursor: pointer;
+        }
+        .folder-item:hover .delete-folder-btn { display: block; }
+
+        /* Google Sync Box */
+        .sync-card {
+            background: var(--bg-main);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            text-align: center;
+        }
+
+        .sync-card p {
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        .btn {
+            padding: 8px 12px;
+            border-radius: var(--radius-md);
+            border: none;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-primary { background: var(--accent); color: white; }
+        .btn-primary:hover { background: #1d4ed8; }
+        .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-primary); }
+        .btn-outline:hover { background: #e2e8f0; }
+        .btn-sm { padding: 4px 8px; font-size: 11px; flex: 1; }
+
+        .notes-list {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .note-item {
+            padding: 10px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .note-item:hover { background: #e2e8f0; }
+        .note-item.active { background: var(--accent-light); border: 1px solid rgba(37, 99, 235, 0.2); }
+        .note-item h4 { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .note-item p { font-size: 11px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        .main-editor {
+            display: flex;
+            flex-direction: column;
+            padding: 18px;
+            gap: 10px;
+            position: relative;
+            background: #f1f5f9;
+        }
+
+        .editor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            padding: 8px 12px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+        }
+
+        .editor-header input {
+            font-size: 20px;
+            font-weight: 700;
+            border: none;
+            outline: none;
+            width: 100%;
+        }
+
+        .folder-select-header {
+            padding: 6px 10px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            font-size: 13px;
+            outline: none;
+            background: #f8fafc;
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            padding: 6px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            align-items: center;
+        }
+
+        .toolbar button, .toolbar select, .toolbar input[type="color"] {
+            padding: 4px 8px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+            outline: none;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .toolbar button:hover, .toolbar select:hover { background: #e2e8f0; }
+        .toolbar input[type="color"] { padding: 1px; width: 28px; }
+
+        .toolbar-separator {
+            width: 1px;
+            height: 18px;
+            background: var(--border);
+            margin: 0 3px;
+        }
+
+        .editor-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border-radius: var(--radius-md);
+        }
+
+        .rich-editor {
+            flex: 1;
+            padding: 24px;
+            border: 1px solid var(--border);
+            outline: none;
+            overflow-y: auto;
+            font-size: 15px;
+            line-height: 1.6;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .rich-editor table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            position: relative;
+            table-layout: fixed;
+        }
+
+        .rich-editor table, .rich-editor th, .rich-editor td {
+            border: 1px solid #cbd5e1;
+            padding: 8px 10px;
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .rich-editor th { background-color: rgba(0,0,0,0.05); }
+
+        .status-bar {
+            font-size: 11px;
+            color: var(--text-secondary);
+            text-align: right;
+        }
+
+        .danger-btn { color: var(--danger); border-color: #fee2e2; }
+        .danger-btn:hover { background: #fef2f2; }
+    </style>
+</head>
+<body>
+
+    <div class="app-window">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>☁️ Workspace</h2>
+            </div>
+
+            <div class="sidebar-actions">
+                <button class="btn btn-primary btn-sm" onclick="createNewNote()">+ Note</button>
+                <button class="btn btn-outline btn-sm" onclick="createNewFolder()">+ Folder</button>
+            </div>
+
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search notes..." oninput="renderNotes()">
+            </div>
+
+            <!-- Folders List -->
+            <div class="folders-container" id="foldersList"></div>
+
+            <!-- Google Cloud Auto-Sync Card -->
+            <div class="sync-card">
+                <p id="userStatus">গুগল ড্রাইভে অটো-সেভ করতে লগইন করুন</p>
+                <button class="btn btn-outline btn-sm" id="googleAuthBtn" onclick="handleAuthClick()">🔴 Login with Google</button>
+            </div>
+
+            <!-- Notes List -->
+            <div class="notes-list" id="notesList"></div>
+        </aside>
+
+        <!-- Main Editor -->
+        <main class="main-editor">
+            <div class="editor-header">
+                <input type="text" id="activeTitle" placeholder="Untitled Note" oninput="updateCurrentNote()">
+                
+                <select id="noteFolderSelect" class="folder-select-header" onchange="assignFolderToNote(this.value)">
+                    <option value="">📁 No Folder</option>
+                </select>
+
+                <div style="display: flex; gap: 6px;">
+                    <button class="btn btn-outline danger-btn" onclick="deleteCurrentNote()">Delete</button>
+                </div>
+            </div>
+
+            <div class="toolbar" id="formattingToolbar">
+                <button onclick="formatDoc('undo')">↩️ Undo</button>
+                <button onclick="formatDoc('redo')">↪️ Redo</button>
+                <div class="toolbar-separator"></div>
+
+                <select onchange="changeFontFamily(this.value)">
+                    <option value="SolaimanLipi" selected>SolaimanLipi</option>
+                    <option value="Hind Siliguri">Hind Siliguri</option>
+                    <option value="Anek Bangla">Anek Bangla</option>
+                    <option value="Plus Jakarta Sans">Plus Jakarta</option>
+                    <option value="Roboto">Roboto</option>
+                </select>
+
+                <div class="toolbar-separator"></div>
+                <button onclick="formatDoc('bold')"><b>B</b></button>
+                <button onclick="formatDoc('italic')"><i>I</i></button>
+                <button onclick="formatDoc('underline')"><u>U</u></button>
+            </div>
+            
+            <div class="editor-wrapper">
+                <div id="richEditor" class="rich-editor theme-classic" contenteditable="true" placeholder="Start typing..." oninput="updateCurrentNote()"></div>
+            </div>
+
+            <div class="status-bar" id="statusMsg">Local Storage Active</div>
+        </main>
+    </div>
+
+    <script>
+        /* ================= GOOGLE API CONFIGURATION ================= */
+        // আপনার Google Cloud Console থেকে প্রাপ্ত CLIENT_ID টি নিচে বসান
+        const CLIENT_ID = 'YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com'; 
+        const SCOPES = 'https://www.googleapis.com/auth/drive.appdata';
+
+        let tokenClient;
+        let gapiInited = false;
+        let gsisInited = false;
+        let driveFileId = null;
+        let autoSyncTimer = null;
+
+        let notes = JSON.parse(localStorage.getItem('workspace_notes_v3')) || [];
+        let folders = JSON.parse(localStorage.getItem('workspace_folders_v1')) || [];
+        let activeNoteId = null;
+        let activeFolderId = 'all';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (notes.length > 0) activeNoteId = notes[0].id;
+            else createNewNote();
+            
+            renderFolders();
+            renderNotes();
+            loadActiveNote();
+            
+            // Initialize Google Identity Scripts
+            gapi.load('client', initGapiClient);
+            initGsiClient();
+        });
+
+        /* --- Google Drive API Logic --- */
+        async function initGapiClient() {
+            await gapi.client.init({
+                discoveryDocs: ['https://www.googleapis.com/discovery/v1/apis/drive/v3/rest'],
+            });
+            gapiInited = true;
+        }
+
+        function initGsiClient() {
+            tokenClient = google.accounts.oauth2.initTokenClient({
+                client_id: CLIENT_ID,
+                scope: SCOPES,
+                callback: async (resp) => {
+                    if (resp.error) return;
+                    document.getElementById('googleAuthBtn').innerText = '🟢 Connected (Google Drive)';
+                    document.getElementById('userStatus').innerText = 'Google Auto-Sync active';
+                    showStatus('Connected to Google Drive');
+                    await syncWithGoogleDrive();
+                },
+            });
+            gsisInited = true;
+        }
+
+        function handleAuthClick() {
+            if (!gapiInited || !gsisInited) return alert('Google API loading, please wait...');
+            tokenClient.requestAccessToken({ prompt: 'consent' });
+        }
+
+        async function syncWithGoogleDrive() {
+            showStatus('Checking Google Drive data...');
+            try {
+                // Check if file exists in Drive AppData
+                const res = await gapi.client.drive.files.list({
+                    q: "name='workspace_backup.json'",
+                    spaces: 'appDataFolder',
+                    fields: 'files(id, name)',
+                });
+
+                const files = res.result.files;
+                if (files && files.length > 0) {
+                    driveFileId = files[0].id;
+                    // Load data from Google Drive
+                    const fileData = await gapi.client.drive.files.get({
+                        fileId: driveFileId,
+                        alt: 'media'
+                    });
+                    
+                    if (fileData.result) {
+                        notes = fileData.result.notes || [];
+                        folders = fileData.result.folders || [];
+                        saveLocal();
+                        renderFolders();
+                        renderNotes();
+                        loadActiveNote();
+                        showStatus('Auto-loaded from Google Drive!');
+                    }
+                } else {
+                    // Create new file on Google Drive
+                    await saveToGoogleDrive();
+                }
+            } catch (err) {
+                console.error(err);
+                showStatus('Drive Sync Error!');
+            }
+        }
+
+        async function saveToGoogleDrive() {
+            if (!gapi.client.getToken()) return; // Not signed in
+            
+            const content = JSON.stringify({ notes, folders });
+            const blob = new Blob([content], { type: 'application/json' });
+
+            if (!driveFileId) {
+                // Create file
+                const metadata = {
+                    name: 'workspace_backup.json',
+                    parents: ['appDataFolder']
+                };
+                const form = new FormData();
+                form.append('metadata', new Blob([JSON.stringify(metadata)], { type: 'application/json' }));
+                form.append('file', blob);
+
+                const res = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart', {
+                    method: 'POST',
+                    headers: new Headers({ 'Authorization': 'Bearer ' + gapi.client.getToken().access_token }),
+                    body: form
+                });
+                const data = await res.json();
+                driveFileId = data.id;
+            } else {
+                // Update file
+                await fetch(`https://www.googleapis.com/upload/drive/v3/files/${driveFileId}?uploadType=media`, {
+                    method: 'PATCH',
+                    headers: new Headers({
+                        'Authorization': 'Bearer ' + gapi.client.getToken().access_token,
+                        'Content-Type': 'application/json'
+                    }),
+                    body: content
+                });
+            }
+            showStatus('Auto-saved to Google Drive');
+        }
+
+        /* --- Local Note Operations --- */
+        function triggerAutoSync() {
+            saveLocal();
+            // Debounce Google Drive Save (Save 2 seconds after typing stops)
+            clearTimeout(autoSyncTimer);
+            autoSyncTimer = setTimeout(() => {
+                saveToGoogleDrive();
+            }, 2000);
+        }
+
+        function showStatus(msg) {
+            document.getElementById('statusMsg').innerText = msg;
+        }
+
+        function formatDoc(cmd, value = null) {
+            document.execCommand(cmd, false, value);
+            updateCurrentNote();
+        }
+
+        function changeFontFamily(fontName) {
+            document.execCommand('fontName', false, fontName);
+            updateCurrentNote();
+        }
+
+        function createNewFolder() {
+            const folderName = prompt("ফোল্ডারের নাম লিখুন:");
+            if (!folderName) return;
+            folders.push({ id: 'folder_' + Date.now(), name: folderName });
+            triggerAutoSync();
+            renderFolders();
+        }
+
+        function renderFolders() {
+            const container = document.getElementById('foldersList');
+            container.innerHTML = `<div class="folder-item ${activeFolderId === 'all' ? 'active' : ''}" onclick="activeFolderId='all';renderFolders();renderNotes();">📚 All Notes</div>`;
+            folders.forEach(f => {
+                container.innerHTML += `<div class="folder-item ${activeFolderId === f.id ? 'active' : ''}" onclick="activeFolderId='${f.id}';renderFolders();renderNotes();">📁 ${f.name}</div>`;
+            });
+        }
+
+        function createNewNote() {
+            const newNote = {
+                id: Date.now(),
+                title: 'Untitled Note',
+                content: '',
+                folderId: activeFolderId !== 'all' ? activeFolderId : null
+            };
+            notes.unshift(newNote);
+            activeNoteId = newNote.id;
+            triggerAutoSync();
+            renderNotes();
+            loadActiveNote();
+        }
+
+        function loadActiveNote() {
+            const note = notes.find(n => n.id === activeNoteId);
+            if (!note) return;
+            document.getElementById('activeTitle').value = note.title;
+            document.getElementById('richEditor').innerHTML = note.content;
+        }
+
+        function updateCurrentNote() {
+            if (!activeNoteId) return;
+            const note = notes.find(n => n.id === activeNoteId);
+            if (note) {
+                note.title = document.getElementById('activeTitle').value;
+                note.content = document.getElementById('richEditor').innerHTML;
+                triggerAutoSync();
+                renderNotes();
+            }
+        }
+
+        function deleteCurrentNote() {
+            notes = notes.filter(n => n.id !== activeNoteId);
+            activeNoteId = notes.length > 0 ? notes[0].id : null;
+            triggerAutoSync();
+                if (!activeNoteId) createNewNote();
+            else { renderNotes(); loadActiveNote(); }
+        }
+
+        function saveLocal() {
+            localStorage.setItem('workspace_notes_v3', JSON.stringify(notes));
+            localStorage.setItem('workspace_folders_v1', JSON.stringify(folders));
+        }
+
+        function renderNotes() {
+            const list = document.getElementById('notesList');
+            list.innerHTML = '';
+            notes.filter(n => activeFolderId === 'all' || n.folderId === activeFolderId).forEach(note => {
+                const item = document.createElement('div');
+                item.className = `note-item ${note.id === activeNoteId ? 'active' : ''}`;
+                item.onclick = () => { activeNoteId = note.id; renderNotes(); loadActiveNote(); };
+                item.innerHTML = `<h4>${note.title || 'Untitled'}</h4>`;
+                list.appendChild(item);
+            });
+        }
+    </script>
+</body>
+</html>
